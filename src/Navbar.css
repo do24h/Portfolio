@@ -1,0 +1,19 @@
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.tools,footer .wrap{display:flex;align-items:center}
+.bar,footer .wrap{height:71px;justify-content:space-between}
+.brand{gap:10px;font-weight:700}
+.brand b,nav a[aria-current],nav a:hover,.logo:after{color:var(--accent)}
+.logo{display:grid;place-items:center;width:41px;height:41px;border:1px solid var(--line);border-radius:50%;font:bold 19px Georgia;letter-spacing:-1px;position:relative}
+.logo:after{content:'.';position:absolute;right:4px;bottom:5px}
+nav{gap:26px;color:var(--muted);font-size:14px;font-weight:600}
+.tools{gap:8px}
+header button{display:grid;place-items:center;min-width:38px;height:38px;font-weight:600;color:var(--muted)}
+.menu{display:none}
+@media(max-width:840px){
+  .menu{display:block;order:3;margin-left:8px}
+  .tools{margin-left:auto}
+  nav{display:none;position:absolute;inset:100% 0 auto;background:var(--bg);box-shadow:0 15px 22px #26112418;padding:12px 6%;gap:0}
+  nav.open{display:grid}
+  nav a{padding:12px}
+}
+@media(max-width:360px){.brand span+span{display:none}}
