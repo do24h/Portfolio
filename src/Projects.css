@@ -257,3 +257,74 @@
 @media(prefers-reduced-motion:reduce){
   #projets .pointer-trail,#projets .project-waves {display:none}
 }
+
+
+/* Full-screen project details */
+html:has(#projets dialog[open]) {overflow:hidden}
+#projets dialog:is(.project-reader,.image-reader) {
+  --highlight:#f2add0;
+  color-scheme:dark;position:fixed;inset:0;
+  margin:0;padding:0;width:100%;max-width:none;height:100dvh;max-height:none;
+  border:0;border-radius:0;overflow:auto;overscroll-behavior:contain;
+  color:#fff9fc;background:radial-gradient(ellipse at 20% 55%,#392434 0,transparent 53%),#100e12;
+}
+#projets dialog::backdrop {background:#0c090d}
+#projets .reader-bar {
+  display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:3;
+  min-height:78px;padding:14px 5vw;background:#100e12f5;border-bottom:1px solid #ffffff24;
+}
+#projets .reader-bar button {display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px}
+#projets .reader-close {border:0;padding:0 6px 0 0}
+#projets .reader-close span {font-size:26px;font-weight:400}
+#projets .reader-close:hover {color:var(--highlight)}
+#projets .reader-bar .reader-arrow {
+  border:1px solid #ffffff42;border-radius:50%;width:45px;height:45px;
+  font:22px Arial;transition:background .2s,color .2s;
+}
+#projets .reader-bar .reader-arrow:hover,#projets .reader-media:hover .reader-caption span {background:var(--highlight);color:#1d101a}
+#projets .reader-count {margin-left:auto;font:14px monospace;letter-spacing:.08em;color:#eadde6;margin-right:12px}
+#projets .reader-body {
+  width:min(90%,1440px);margin:auto;min-height:calc(100dvh - 78px);
+  display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);
+  align-items:center;gap:6vw;padding:36px 0 52px;
+}
+#projets .reader-media {
+  width:100%;padding:0;overflow:hidden;cursor:zoom-in;
+  background:#19161d;border:1px solid #ffffff2b;border-radius:16px;
+  box-shadow:0 25px 70px #0004;
+}
+#projets .reader-caption {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 14px 9px 18px;font:13px monospace;color:#eee6ed;
+}
+#projets .reader-caption span {font:25px Arial;width:34px;line-height:34px;border-radius:50%;transition:background .2s}
+#projets .reader-media img {display:block;width:100%;height:auto;max-height:66dvh;object-fit:contain}
+#projets .reader-phone {background:radial-gradient(ellipse at center,#4f354f,#1c1720 85%);padding-bottom:16px}
+#projets .reader-phone img {width:auto;max-width:95%;margin:auto;border-radius:12px}
+#projets .reader-copy small {color:var(--highlight);font:600 12px/1.6 monospace;letter-spacing:.11em}
+#projets .reader-copy h3 {font:800 clamp(42px,5vw,82px)/1.03 Arial;letter-spacing:-.055em;margin:0 0 26px;overflow-wrap:anywhere}
+#projets .reader-copy p {font-size:clamp(16px,1.25vw,20px);color:#d6cdd5;line-height:1.65;margin:0 0 16px}
+#projets .reader-copy .tags {gap:8px;margin:22px 0 0}
+#projets .reader-copy .tags span {color:#efe9ec;border:1px solid #ffffff25;background:#ffffff09;border-radius:8px;padding:7px 11px;font:13px monospace}
+#projets .reader-copy a {display:flex;justify-content:space-between;align-items:center;margin:28px 0 0;border-top:1px solid #ffffff29;padding-top:23px;color:var(--highlight);font-size:16px}
+#projets .reader-copy a span {font-size:23px}
+#projets .reader-body .preview {border-radius:16px}
+#projets .reader-body .cart p {color:#332638}
+#projets .image-reader[open] {display:flex;flex-direction:column;background:#09080b;cursor:zoom-out}
+#projets .image-reader .reader-bar span {color:#c8bac5;font-size:13px}
+#projets .image-reader button {margin-left:auto}
+#projets .image-reader img {width:100%;min-height:0;flex:1;object-fit:contain;padding:12px 4vw 24px}
+#projets dialog :focus-visible {outline-color:var(--highlight)}
+@media(prefers-reduced-motion:no-preference) {
+  #projets dialog[open] .reader-body,#projets .image-reader[open] img {animation:reader-in .34s ease-out}
+}
+@keyframes reader-in {from {opacity:0;transform:translateY(12px)}}
+@media(max-width:760px){
+  #projets .reader-bar {min-height:60px;gap:8px;padding:10px 4vw}
+  #projets .reader-bar .reader-arrow {width:38px;height:38px;flex-shrink:0}
+  #projets .reader-count {font-size:12px;margin-right:2px}
+  #projets .reader-body {grid-template-columns:100%;gap:26px;padding:24px 0 48px;min-height:0}
+  #projets .reader-copy h3 {margin-bottom:16px}
+  #projets .reader-phone img {max-height:55dvh}
+  #projets .image-reader .reader-bar span {display:none}
+}

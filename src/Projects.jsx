@@ -1,4 +1,5 @@
 import manara from './manara.png'
+import videGrenier from './vide-grenier.png'
 import tempo from './tempo.png'
 import getfit from './getfit.png'
 import sleeptrack from './sleeptrack.png'
@@ -49,46 +50,6 @@ function Tags({items}){
 
 function Preview({project,en}){
   const t = (fr, english) => en ? english : fr
-  if (project.repo === 'Tempo') {
-    return <div className="getfit-shot">
-      <a href={tempo} target="_blank" rel="noopener noreferrer"
-        aria-label={t('Agrandir la capture de Tempo', 'Enlarge the Tempo screenshot')}>
-        <img src={tempo} width="310" height="657" loading="lazy"
-          alt={t('Tempo - Mes tâches par catégorie et priorité', 'Tempo - My tasks by category and priority')}/>
-      </a>
-    </div>
-  }
-  if (project.repo === 'GetFit') {
-    return <div className="getfit-shot">
-      <a href={getfit} target="_blank" rel="noopener noreferrer"
-        aria-label={t('Agrandir la capture de GetFit', 'Enlarge the GetFit screenshot')}>
-        <img src={getfit} width="341" height="697" loading="lazy"
-          alt={t('GetFit — Mes Programmes, Upper Body à 0 % et Full Body à 100 %',
-                 'GetFit — My programs, Upper Body at 0% and Full Body at 100%')}/>
-      </a>
-    </div>
-  }
-  if (project.repo === 'Manara-CRM') {
-    return <div className="sleeptrack-shot">
-      <a href={manara} target="_blank" rel="noopener noreferrer"
-        aria-label={t('Agrandir la capture de Manara CRM', 'Enlarge the Manara CRM screenshot')}>
-        <img src={manara} width="1562" height="765" loading="lazy"
-          alt={t('Accueil du Centre communautaire Manara', 'Manara Community Centre home page')}/>
-      </a>
-    </div>
-  }
-  if (project.name === 'Sleeptrack') {
-    return <div className="sleeptrack-shot">
-      <img src={sleeptrack} width="1872" height="903" loading="lazy"
-        alt={t('Accueil de Sleeptrack avec un score de sommeil de 82 sur 100',
-               'Sleeptrack home page showing a sleep score of 82 out of 100')}/>
-    </div>
-  }
-  if (project.repo === 'CyberSlash') {
-    return <div className="game-shot">
-      <img src={church} loading="lazy" alt={t('CyberSlash, niveau L’église en 2D','CyberSlash, 2D Church level')}/>
-    </div>
-  }
   return <div className={'preview '+(project.repo || project.type)} role="img" aria-label={(en?"Illustration of ":"Illustration de ")+project.name}>
     <strong>{project.name}.</strong>
     <span className="mock-label">{en?'Illustration':'Illustration du projet'}</span>
@@ -96,7 +57,7 @@ function Preview({project,en}){
   </div>
 }
 
-const shots = {Sleeptrack:sleeptrack, 'Manara-CRM':manara, Tempo:tempo, GetFit:getfit, CyberSlash:church}
+const shots = {'Vide Grenier':videGrenier, Sleeptrack:sleeptrack, 'Manara-CRM':manara, Tempo:tempo, GetFit:getfit, CyberSlash:church}
 
 function Carousel({items,en}) {
   const [index,setIndex] = useState(0)
@@ -108,6 +69,20 @@ function Carousel({items,en}) {
   const count = items.length
   const p = items[index]
   const i = Number(en)
+  const zoom = useRef(null)
+  const stage = useRef(null)
+  const caption = ({
+    Sleeptrack:t('Accueil web','Web home page'),
+    'Manara-CRM':t('Accueil web','Web home page'),
+    'Vide Grenier':t('Catalogue des articles','Item catalogue'),
+    GetFit:t('Mes programmes','My programs'),
+    Tempo:t('Mes tâches','My tasks'),
+    CyberSlash:t('Niveau 2D — L’église','2D level — The church')
+  })[p.name] || t('Illustration','Illustration')
+  function browse(step) {
+    dialog.current.scrollTop=0
+    move(step)
+  }
   const move = step => setIndex(n => (n+step+count)%count)
   const number = n => String(n).padStart(2,'0')
 
@@ -136,7 +111,7 @@ function Carousel({items,en}) {
   return <>
     <div className="showcase" role="region" aria-roledescription={t('carrousel','carousel')}
       aria-label={t('Projets','Projects')} tabIndex={0} onKeyDown={keys}>
-      <div className="stage" style={{'--drag':drag+'px'}}
+      <div ref={stage} className="stage" style={{'--drag':drag+'px'}}
         onPointerDown={pointerDown}
         onPointerMove={e=>{if(start.current!==null) setDrag(Math.max(-100,Math.min(100,e.clientX-start.current)))}}
         onPointerCancel={()=>{start.current=null; setDrag(0)}}
@@ -151,7 +126,7 @@ function Carousel({items,en}) {
             style={{'--side':Math.sign(pos)}}
             aria-label={(active?t('Explorer ','Explore '):t('Afficher ','Show '))+item.name}
             aria-haspopup={active?'dialog':undefined}
-            onClick={e=>{if(!swiped.current || !e.detail) active ? dialog.current.showModal() : setIndex(n)}}>
+            onClick={e=>{if(!swiped.current || !e.detail) active ? (dialog.current.showModal(), dialog.current.scrollTop=0) : setIndex(n)}}>
             <span className="category">{item.label[i]}</span>
             <span className="open" aria-hidden="true">↗</span>
             <span className={'visual '+(item.type==='Mobile'?'portrait':'')}>
@@ -177,17 +152,57 @@ function Carousel({items,en}) {
         <span className="position" aria-live="polite" aria-atomic="true"><span className="sr">{p.name} </span><b>{number(index+1)}</b> / {number(count)}</span>
       </div>}
     </div>
-    <dialog ref={dialog} aria-labelledby="project-name" onClick={e=>{if(e.target===e.currentTarget)dialog.current.close()}}>
-      <button className="close" aria-label={t('Fermer','Close')} onClick={()=>dialog.current.close()}>×</button>
-      <article>
-        <Preview project={p} en={en}/>
-        <div className="description">
-          <small>{p.label[i]}</small><h3 id="project-name">{p.name}</h3><p>{p.summary[i]}</p>
-          {p.feature && <div className="feature"><strong>{t('Fonctionnalité clé','Key feature')}</strong><p>{p.feature[i]}</p></div>}
+    <dialog className="project-reader" ref={dialog} aria-labelledby="project-name"
+      onKeyDown={e=>{
+        if (count>1 && ['ArrowLeft','ArrowRight'].includes(e.key)) {
+          e.preventDefault()
+          browse(e.key==='ArrowRight'?1:-1)
+        }
+      }}
+      onClose={()=>stage.current?.querySelector('[data-pos="0"]')?.focus({preventScroll:true})}>
+      <div className="reader-bar">
+        <button className="reader-close" onClick={()=>dialog.current.close()}>
+          <span aria-hidden="true">×</span> {t('Fermer','Close')}
+        </button>
+        <span className="reader-count" aria-live="polite">
+          <span className="sr">{p.name} </span>{number(index+1)} / {number(count)}
+        </span>
+        {count>1 && <>
+          <button className="reader-arrow" aria-label={t('Projet précédent','Previous project')} onClick={()=>browse(-1)}>←</button>
+          <button className="reader-arrow" aria-label={t('Projet suivant','Next project')} onClick={()=>browse(1)}>→</button>
+        </>}
+      </div>
+      <div className="reader-body" key={p.name}>
+        {shots[p.name] ?
+          <button className={'reader-media '+(p.type==='Mobile'?'reader-phone':'')}
+            aria-label={t('Agrandir la capture de ','Enlarge screenshot of ')+p.name}
+            onClick={()=>zoom.current.showModal()}>
+            <span className="reader-caption">{caption}<span aria-hidden="true">⤢</span></span>
+            <img src={shots[p.name]} alt={p.name+' — '+caption}/>
+          </button> :
+          <Preview project={p} en={en}/>}
+        <div className="reader-copy">
+          <small>{p.label[i]}</small>
+          <h3 id="project-name">{p.name}</h3>
+          <p>{p.summary[i]}</p>
+          {p.feature && <p>{p.feature[i]}</p>}
           <Tags items={p.tech}/>
-          {(p.repo||p.name==='Sleeptrack') && <a href={'https://github.com/do24h/'+(p.repo||p.name)} target="_blank" rel="noopener noreferrer">GitHub{!p.repo && t(' (accès requis)',' (access required)')} ↗</a>}
+          {(p.repo||p.name==='Sleeptrack') &&
+            <a href={'https://github.com/do24h/'+(p.repo||p.name)} target="_blank" rel="noopener noreferrer">
+              {t('Voir le dépôt GitHub','View GitHub repository')}
+              {!p.repo && t(' (accès requis)',' (access required)')} <span aria-hidden="true">↗</span>
+            </a>}
         </div>
-      </article>
+      </div>
+    </dialog>
+    <dialog ref={zoom} className="image-reader" aria-label={p.name+' — '+caption}
+      onClick={()=>zoom.current.close()}>
+      <div className="reader-bar">
+        <strong>{p.name}</strong>
+        <span>{caption}</span>
+        <button className="reader-arrow" aria-label={t('Fermer le zoom','Close image')}>×</button>
+      </div>
+      {shots[p.name] && <img src={shots[p.name]} alt={p.name+' — '+caption}/>}
     </dialog>
   </>
 }
