@@ -14,7 +14,7 @@ const projects = [
     summary:['Une application de suivi du sommeil qui réunit journal de nuits, statistiques, scores en temps réel et rapports.','A sleep tracker with a nightly log, statistics, live scores and reports.'],
   },
   {
-    name:'Vide Grenier',type:'Mobile',tech:['Kotlin','Android','MVP','Coroutines','GitLab CI'],
+name:'Vide Grenier',type:'Mobile',repo:'Vide-Grenier',tech:['Kotlin','Android','MVP','Coroutines','GitLab CI'],
     label:['Application Android · Projet d’équipe','Android app · Team project'],
     summary:['Une application de vente d’occasion pour parcourir les annonces, gérer son panier et suivre ses commandes.','A secondhand marketplace for browsing listings, managing a cart and tracking orders.'],
   },
@@ -190,7 +190,6 @@ function Carousel({items,en}) {
           {(p.repo||p.name==='Sleeptrack') &&
             <a href={'https://github.com/do24h/'+(p.repo||p.name)} target="_blank" rel="noopener noreferrer">
               {t('Voir le dépôt GitHub','View GitHub repository')}
-              {!p.repo && t(' (accès requis)',' (access required)')} <span aria-hidden="true">↗</span>
             </a>}
         </div>
       </div>
